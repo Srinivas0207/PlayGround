@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><title>BLOCKZONE — Battle Royale</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;font-family:Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:2px 2px 0 #000}
+#top{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center}.brand{font-size:28px;font-weight:900;font-style:italic;letter-spacing:1px}.brand b{color:#ffe02e}#alive{margin-top:5px;font-size:14px;font-weight:bold;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:4px}
+#stats{position:absolute;top:18px;right:20px;width:220px}#hpbox{height:22px;border:3px solid #111;background:#4d1919;box-shadow:0 2px 8px #000}.fill{height:100%;background:linear-gradient(90deg,#ff4141,#ff8a55);transition:width .15s}#hptext{font-weight:900;text-align:right;margin-bottom:4px;font-size:14px}
+#ammo{position:absolute;right:24px;bottom:72px;text-align:right}.gunname{font-size:13px;font-weight:900;color:#ffdc45}.ammo{font-size:50px;font-weight:900;line-height:48px}.reserve{font-size:16px;color:#bbb}
+#minimap{position:absolute;left:18px;top:18px;width:150px;height:150px;border:4px solid rgba(255,255,255,.75);border-radius:50%;overflow:hidden;background:#79a85a;box-shadow:0 4px 12px #000}#mm{width:100%;height:100%}
+#crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.95);box-shadow:0 0 2px #000}#crosshair:before{width:2px;height:18px;left:8px}#crosshair:after{height:2px;width:18px;top:8px}
+#zone{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(20,22,40,.85);border:1px solid #6d83ff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold}.danger{color:#8eafff}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(20,15,25,.94),rgba(20,15,25,.35));pointer-events:auto;z-index:5}#panel{width:min(520px,90%);margin-right:42%;color:white;text-align:left}#panel h1{font-size:64px;line-height:.9;margin:0;font-style:italic;text-shadow:5px 5px 0 #111}#panel h1 span{color:#ffe22e}#panel p{color:#ddd;font-weight:bold;margin:18px 0 28px}.btn{border:0;background:#ffe22e;color:#171717;font-size:20px;font-weight:900;padding:16px 38px;transform:skew(-8deg);box-shadow:6px 6px 0 #a77515;cursor:pointer}.btn:active{transform:skew(-8deg) translate(3px,3px);box-shadow:3px 3px 0 #a77515}#controls{margin-top:28px;color:#aaa;font-size:12px}
+#joystick{display:none;position:absolute;width:120px;height:120px;left:22px;bottom:25px;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.18);pointer-events:auto}#stick{position:absolute;width:52px;height:52px;left:34px;top:34px;border-radius:50%;background:rgba(255,255,255,.45)}#fire{display:none;position:absolute;right:28px;bottom:145px;width:76px;height:76px;border:3px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(255,70,70,.45);pointer-events:auto;text-align:center;line-height:70px;font-weight:900}
+@media(max-width:800px){#panel{margin:0}#panel h1{font-size:48px}#minimap{width:100px;height:100px}#stats{width:150px}.brand{font-size:20px}#joystick,#fire{display:block}.reserve{display:none}#ammo{bottom:35px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas><div id="hud"><div id="minimap"><canvas id="mm"></canvas></div><div id="top"><div class="brand">BLOCK<span><b>Z</b>ONE</span></div><div id="alive">ALIVE <span id="aliveNum">24</span></div></div><div id="stats"><div id="hptext">HP <span id="hpNum">100</span></div><div id="hpbox"><div id="hpFill" class="fill" style="width:100%"></div></div></div><div id="crosshair"></div><div id="ammo"><div class="gunname">ASSAULT RIFLE</div><div><span class="ammo" id="ammoNum">30</span> <span class="reserve" id="reserveNum">/ 120</span></div></div><div id="zone" class="danger">⚡ SAFE ZONE CLOSING IN <span id="timer">01:30</span></div><div id="joystick"><div id="stick"></div></div><div id="fire">FIRE</div></div>
+<div id="menu"><div id="panel"><h1>BLOCK<br><span>ZONE</span></h1><p>DROP IN. ARM UP. BE THE LAST ONE.</p><button class="btn" id="start">START MATCH</button><div id="controls">WASD / ARROWS — MOVE &nbsp; MOUSE — AIM &nbsp; CLICK — SHOOT &nbsp; R — RELOAD</div></div></div>
+<script src="game.js"></script>
+</body></html>
